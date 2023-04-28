@@ -1,4 +1,3 @@
-### Magic
 `input()` and `print()` both support the `magic` keyword argument. For `input()`, `magic` sets the `type` of the input html element. For `print()`, `magic` sets the element type.
 
 ||Magic|Default|

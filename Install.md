@@ -1,4 +1,3 @@
-# Install
 ```
 $ pip install python-web-io
 $ export FLASK_SECRET_KEY="someSecureSecretKey"

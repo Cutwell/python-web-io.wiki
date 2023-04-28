@@ -1,4 +1,3 @@
-# Quickstart
 ```
 $ export FLASK_SECRET_KEY="someSecureSecretKey"
 $ python_web_io .\example.py
