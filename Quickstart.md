@@ -9,10 +9,25 @@ Look for example apps in [`./python_web_io/tests`](https://github.com/Cutwell/py
 └── app.py
 ```
 
-Add the following environment variable to your `.envrc`. (Note: remember to activate the `.envrc` in your terminal using `direnv allow`)
-Alternatively, run the command in your terminal to set the environment variable for a single session.
+Add the following environment variables to your `.envrc`. (Note: remember to activate the `.envrc` in your terminal using `direnv allow`)
 ```bash
-export FLASK_SECRET_KEY="_5#y2L"
+# flask server env vars
+export FLASK_SECRET_KEY=""
+export FLASK_SESSION_PERMANENT=false
+export FLASK_SESSION_USE_SIGNER=true
+
+# flask server-side sessions env var
+export FLASK_SESSION_TYPE="filesystem"
+```
+
+Generate a random key for `FLASK_SECRET_KEY` using this python command line snippet:
+```bash
+python -c 'import secrets; print(secrets.token_hex())'
+```
+
+If testing `linux_gpt.py`, an OpenAI API key will also need to be set.
+```bash
+export OPENAI_API_KEY=""
 ```
 
 ## Running the webapp
