@@ -10,4 +10,4 @@ If you wish to serve local files, such as custom `.css` stylesheets or images, t
 
 Files stored here can be referenced using a `/static/image.png`-like URL.
 
-For security reasons (to prevent a malicious user accessing the entire server using a few `../../`), the underlying `flask` server will not serve local files from outside this directory.
+For security reasons (to prevent a malicious user accessing the entire server using a few `../../`), the underlying `FastAPI` server will not serve local files from outside this directory.

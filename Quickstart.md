@@ -11,16 +11,12 @@ Look for example apps in [`./python_web_io/tests`](https://github.com/Cutwell/py
 
 Add the following environment variables to your `.envrc`. (Note: remember to activate the `.envrc` in your terminal using `direnv allow`)
 ```bash
-# flask server env vars
-export FLASK_SECRET_KEY=""
-export FLASK_SESSION_PERMANENT=false
-export FLASK_SESSION_USE_SIGNER=true
-
-# flask server-side sessions env var
-export FLASK_SESSION_TYPE="filesystem"
+# server env vars
+export PYTHON_WEB_IO_SECRET=""
+export PYTHON_WEB_IO_CONFIG=".pythonwebio/config.toml" 	# defaults to .pythonwebio/config.toml if not set
 ```
 
-Generate a random key for `FLASK_SECRET_KEY` using this python command line snippet:
+Generate a random key for `PYTHON_WEB_IO_SECRET` using this python command line snippet:
 ```bash
 python -c 'import secrets; print(secrets.token_hex())'
 ```
@@ -31,21 +27,7 @@ export OPENAI_API_KEY=""
 ```
 
 ## Running the webapp
-Installed using `pip`, you can call `python-web-io` as a CLI tool:
+We recommend running `python_web_io` using `uvicorn`:
 ```bash
-python_web_io
+poetry run uvicorn python_web_io.main:app
 ```
-
-Using `poetry`, you can call it via:
-```bash
-poetry run python_web_io
-```
-
-### Command line arguments
-Whilst `python-web-io` is fully configurable via `config.toml`, some CLI arguments are made available for when using a non-default `config.toml` path, or testing an app.
-
-|Argument|||
-|:---:|:---:|:---:|
-|`--script="example.py"`|Optional|Specify the file path for the app Python script.|
-|`--config="/.pythonwebio/config.toml"`|Optional|Specify the file path for the app Python script.|
-|`--debug`|Optional|Run the Flask server with debug output enabled.|

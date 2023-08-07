@@ -3,14 +3,24 @@ Create a subdirectory `/.pythonwebio` relative to were the project will be calle
 ```
 .
 ├── app.py
+├── .envrc
 └── .pythonwebio/
     └── config.toml
+```
+
+## Example `.envrc`
+If using a `config.toml` file in a non-default location (and deploying via `uvicorn`), set the config filepath via the `PYTHON_WEB_IO_CONFIG` environment variable. 
+
+```bash
+# server env vars
+export PYTHON_WEB_IO_SECRET=""
+export PYTHON_WEB_IO_CONFIG=".pythonwebio/config.toml" 	# defaults to .pythonwebio/config.toml if not set
 ```
 
 ## Example `config.toml`
 ```TOML
 [script]
-filepath = "tests/colors_example.py"
+filepath = "app.py"
 entrypoint = "main"
 
 [page]
@@ -31,14 +41,27 @@ homepage = "https://github.com/Cutwell/python-web-io"
 license = "https://github.com/Cutwell/python-web-io/blob/main/LICENSE"
 issues = "https://github.com/Cutwell/python-web-io/issues/new"
 
-[flask]
-host = '127.0.0.1'
-port = 5000
+[server]
 debug = false
 ```
 
-Note: command line arguments such as `--source` and `--debug` override their `config.toml` equivalents `script.filepath` and `flask.debug`
+## CLI
+`python_web_io` is designed to be run (for production and development) using `uvicorn`. Use the [uvicorn settings](https://www.uvicorn.org/settings/) docs for a reference to setup your server.
 
+For quick testing, `python_web_io` can also be ran as a Python script. Running directly spawns a `uvicorn` server with limited config options. Test mode is designed for evaluating multiple scripts quickly without editing a `config.toml` file, e.g.: testing the `/examples` scripts.
+
+```bash
+poetry run python python_web_io --script="app.py" --config=".pythonwebio/config.toml" --host="localhost" --port=8000
+```
+
+|||
+|:---:|:---|
+|`--script`|Override `[script]` settings (format: `<filepath>:<entrypoint>`, e.g.: `app.py:main`) (default: None).|
+|`--config`|Override the `PYTHON_WEB_IO_CONFIG` environment variable and default `.pythonwebio/config.toml` config filepaths (default: `.pythonwebio/config.toml`).|
+|`--host`|Set the Uvicorn server host (default: `localhost`).|
+|`--port`|Set the Uvicorn server port (default: `8000`).|
+
+## `config.toml` Documentation
 ### `[script]`
 |||
 |:---:|:---|
@@ -68,10 +91,8 @@ These options populate the `Help` modal, accessible from the page footer.
 |`license`|A link to the license the project is distributed under.|
 |`issues`|A link to a forum / issue tracker for reporting bugs users may encounter.|
 
-### `[flask]`
-These options are for the underlying Flask server:
+### `[server]`
+These options are for the underlying FastAPI server:
 |||
 |:---:|:---|
-|`host`|IP address for the server to use.|
-|`port`|Port number the server will be hosted on.|
 |`debug`|Boolean to enable debug mode.|
