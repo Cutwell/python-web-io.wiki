@@ -51,7 +51,7 @@ debug = false
 For quick testing, `python_web_io` can also be ran as a Python script. Running directly spawns a `uvicorn` server with limited config options. Test mode is designed for evaluating multiple scripts quickly without editing a `config.toml` file, e.g.: testing the `/examples` scripts.
 
 ```bash
-poetry run python python_web_io --script="app.py" --config=".pythonwebio/config.toml" --host="localhost" --port=8000
+poetry run python_web_io --script="app.py" --config=".pythonwebio/config.toml" --host="localhost" --port=8000
 ```
 
 |||
