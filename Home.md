@@ -9,3 +9,8 @@ Or via `poetry` using:
 ```bash
 poetry add python_web_io
 ```
+
+If evaluating / testing `python-web-io`, install dependencies for the example apps using:
+```bash
+poetry add python_web_io --with examples
+```
